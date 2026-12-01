@@ -44,7 +44,7 @@ pipeline {
                 def dockerCmd = 'docker run ashwinidvsingh/docker-push-repo:1.0'
                  sshagent(credentials: ['ec2-user-creds']) {
                         # The key is now managed by the agent
-                        sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com "
+                        sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com ${dockerCmd}"
                 }
             }
         }
