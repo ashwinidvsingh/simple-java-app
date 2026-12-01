@@ -38,6 +38,16 @@ pipeline {
                 sh 'docker push $IMAGE_NAME:$IMAGE_TAG'
             }
         }
+        stage('Deploy to EC2'){
+            steps {
+                echo "connecting to ssh..."
+                def dockerCmd = 'docker run ashwinidvsingh/docker-push-repo:1.0'
+                 sshagent(credentials: ['ec2-user-creds']) {
+                        # The key is now managed by the agent
+                        sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com "
+                }
+            }
+        }
     }
 
     post {
