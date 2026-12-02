@@ -44,7 +44,7 @@ pipeline {
                     echo "connecting to ssh..."
                     sshagent(credentials: ['ec2-user-creds']) {
                         sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com \
+                        ssh -o StrictHostKeyChecking=no ubuntu@ec2-54-252-28-90.ap-southeast-2.compute.amazonaws.com \
                         "docker pull ashwinidvsingh/docker-push-repo:1.0 && \
                         docker stop my-app || true && \
                         docker rm my-app || true && \
