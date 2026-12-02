@@ -42,9 +42,14 @@ pipeline {
             steps {
                 script{
                     echo "connecting to ssh..."
-                    def dockerCmd = 'docker run ashwinidvsingh/docker-push-repo:1.0'
-                     sshagent(credentials: ['ec2-user-creds']) {
-                            sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com ${dockerCmd}"
+                    sshagent(credentials: ['ec2-user-creds']) {
+                        sh '''
+                        ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com \
+                        "docker pull ashwinidvsingh/docker-push-repo:1.0 && \
+                        docker stop my-app || true && \
+                        docker rm my-app || true && \
+                        docker run -d --name my-app -p 8080:8080 ashwinidvsingh/docker-push-repo:1.0"
+                        '''
                     }
                 }
             }
