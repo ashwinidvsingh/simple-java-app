@@ -43,14 +43,14 @@ pipeline {
                 script{
                     echo "connecting to ssh..."
                     sshagent(credentials: ['ec2-user-creds']) {
-                        sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@ec2-54-252-28-90.ap-southeast-2.compute.amazonaws.com \
-                        echo '$DOCKERHUB_CREDENTIALS_PSW' | docker login -u ashwinidvsingh --password-stdin && \
-                        "docker pull ashwinidvsingh/docker-push-repo:1.0 && \
-                        docker stop my-app || true && \
-                        docker rm my-app || true && \
-                        docker run -d --name my-app -p 8080:8080 ashwinidvsingh/docker-push-repo:1.0"
-                        '''
+                        sh """
+                            ssh -o StrictHostKeyChecking=no ubuntu@ec2-54-252-28-90.ap-southeast-2.compute.amazonaws.com '
+                                echo "'"$DOCKERHUB_CREDENTIALS_PSW"'" | docker login -u ashwinidvsingh --password-stdin && \
+                                docker pull ashwinidvsingh/docker-push-repo:1.0 && \
+                                docker rm -f my-app || true && \
+                                docker run -d --name my-app -p 8080:8080 ashwinidvsingh/docker-push-repo:1.0
+                            '
+                        """
                     }
                 }
             }
