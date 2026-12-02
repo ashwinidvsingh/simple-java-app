@@ -48,7 +48,7 @@ pipeline {
                                 echo "'"$DOCKERHUB_CREDENTIALS_PSW"'" | docker login -u ashwinidvsingh --password-stdin && \
                                 docker pull ashwinidvsingh/docker-push-repo:1.0 && \
                                 docker rm -f my-app || true && \
-                                docker run -d --name my-app -p 8080:8080 ashwinidvsingh/docker-push-repo:1.0
+                                docker run -d --name my-app -p 9090:9090 ashwinidvsingh/docker-push-repo:1.0
                             '
                         """
                     }
