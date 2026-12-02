@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 public class App {
 
     private static final String MESSAGE = "Hello World!";
-    private static final int PORT = 8080;
+    private static final int PORT = 9090;
 
     public App() {}
 
