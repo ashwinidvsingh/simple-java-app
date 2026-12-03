@@ -1,6 +1,6 @@
 services:
   java-app:
-    image: ashwinidvsingh/docker-push-repo:1.0
+    image: "$1:$2"
     container_name: java-hello-world
     restart: always
     ports:

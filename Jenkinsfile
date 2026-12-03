@@ -43,7 +43,7 @@ pipeline {
                 script{
                     echo "connecting to ssh..."
                     sshagent(credentials: ['ec2-user-creds']) {
-                        def dockerComposeCmd = "bash ./dockerCommand.sh"
+                        def dockerComposeCmd = "bash ./dockerCommand.sh ${IMAGE_NAME}:${IMAGE_TAG}"
                         sh "scp -o StrictHostKeyChecking=no dockerCommand.sh ubuntu@ec2-16-176-172-96.ap-southeast-2.compute.amazonaws.com:/home/ubuntu/"
                         sh "scp -o StrictHostKeyChecking=no docker-compose.yaml ubuntu@ec2-16-176-172-96.ap-southeast-2.compute.amazonaws.com:/home/ubuntu/"
                          sh 'ssh -o StrictHostKeyChecking=no ubuntu@ec2-16-176-172-96.ap-southeast-2.compute.amazonaws.com '+"${dockerComposeCmd}"
