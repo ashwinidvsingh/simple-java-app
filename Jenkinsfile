@@ -42,9 +42,10 @@ pipeline {
             steps {
                 script{
                     echo "connecting to ssh..."
-                    def dockerCmd = 'docker run ashwinidvsingh/docker-push-repo:1.0'
-                     sshagent(credentials: ['ec2-user-creds']) {
-                            sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-3-25-219-94.ap-southeast-2.compute.amazonaws.com ${dockerCmd}"
+                    sshagent(credentials: ['ec2-user-creds']) {
+                        def dockerComposeCmd = "docker compose -f docker-compose.yaml up -d"
+                        sh "scp docker-compose.yaml ubuntu@ec2-54-79-209-55.ap-southeast-2.compute.amazonaws.com:/home/ubuntu/"
+                        sh "ssh -o StrictHostKeyChecking=no ubuntu@ec2-54-79-209-55.ap-southeast-2.compute.amazonaws.com ${dockerComposeCmd}"
                     }
                 }
             }
