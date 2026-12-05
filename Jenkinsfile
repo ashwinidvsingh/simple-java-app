@@ -6,12 +6,12 @@ pipeline {
         maven 'maven-latest'
     }
 
-    // environment {
+    environment {
     //     // Docker Hub credential (username + access token) stored in Jenkins
-    //     DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
     //     IMAGE_NAME = 'ashwinidvsingh/docker-push-repo'
     //     IMAGE_TAG  = '1.0'
-    // }
+    }
 
     stages {
         stage('versioning application') {
