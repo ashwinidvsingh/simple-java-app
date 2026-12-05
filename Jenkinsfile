@@ -6,21 +6,50 @@ pipeline {
         maven 'maven-latest'
     }
 
-    environment {
+    // environment {
     //     // Docker Hub credential (username + access token) stored in Jenkins
-        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
+    //     DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
     //     IMAGE_NAME = 'ashwinidvsingh/docker-push-repo'
     //     IMAGE_TAG  = '1.0'
-    }
+    // }
 
     stages {
         stage('versioning application') {
             steps {
                 script {
-                    sh 'mvn build-helper:parse-version versions:set -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} versions:commit'
+                    sh 'mvn build-helper:parse-version versions:set -DnewVersion=${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${parsedVersion.nextIncrementalVersion} versions:commit'
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
                     def version = matcher[0][1]
                     env.IMAGE_NAME = "ashwinidvsingh/docker-push-repo:${version}-${BUILD_NUMBER}"
+                }
+            }
+        }
+        stage('Commit Version to Git') {
+            steps {
+                script {
+                    // 1. Configure Git identity for the commit
+                    sh '''
+                        git config user.name "Jenkins CI"
+                        git config user.email "jenkins@your-domain.com"
+                    '''
+
+                    // 2. Stage the version change (pom.xml and any versions:set backups)
+                    sh 'git add pom.xml'
+
+                    // 3. Commit — || echo prevents failure when there are no changes
+                    sh 'git commit -m "ci: bump patch version [skip ci]" || echo "No changes to commit"'
+
+                    // 4. Push using Jenkins credentials (token masked in logs)
+                    withCredentials([usernamePassword(
+                        credentialsId: 'GITHUB_CREDS',
+                        usernameVariable: 'GIT_USER',
+                        passwordVariable: 'GIT_PASS'
+                    )]) {
+                        sh '''
+                            git config credential.helper '!f() { echo "username=${GIT_USER}"; echo "password=${GIT_PASS}"; }; f'
+                            git push https://github.com/ashwinidvsingh/simple-java-app.git HEAD:jenkins-push-ec2-dockercompose
+                        '''
+                    }
                 }
             }
         }
