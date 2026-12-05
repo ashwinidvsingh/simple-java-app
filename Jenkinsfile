@@ -65,7 +65,6 @@ pipeline {
         stage('Docker Push') {
             steps {
                 echo 'Logging into Docker Hub and pushing the image...'
-                // Password is read from the credential binding, never hardcoded
                 sh 'echo "$DOCKERHUB_CREDENTIALS_PSW" | docker login -u "$DOCKERHUB_CREDENTIALS_USR" --password-stdin'
                 sh 'docker push $IMAGE_NAME'
             }
