@@ -17,7 +17,7 @@ pipeline {
         stage('versioning application') {
             steps {
                 script {
-                    sh 'mvn build-helper:parse-version versions:set -DnewVersion=\${parsedVersion.majorVersion}.\${parsedVersion.minorVersion}.\${parsedVersion.nextIncrementalVersion} versions:commit'
+                    sh "mvn build-helper:parse-version versions:set -DnewVersion=\${parsedVersion.majorVersion}.\${parsedVersion.minorVersion}.\${parsedVersion.nextIncrementalVersion} versions:commit"
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
                     def version = matcher[0][1]
                     env.IMAGE_NAME = "ashwinidvsingh/docker-push-repo:${version}-${BUILD_NUMBER}"
@@ -53,8 +53,8 @@ pipeline {
                 script{
                     echo "connecting to ssh..."
                     sshagent(credentials: ['ec2-user-creds']) {
-                        def ec2Host = "ubuntu@ec2-16-176-172-96.ap-southeast-2.compute.amazonaws.com"
-                        def dockerComposeCmd = "bash ./dockerCommand.sh ${IMAGE_NAME}:${IMAGE_TAG}"
+                        def ec2Host = "ubuntu@ec2-54-79-58-135.ap-southeast-2.compute.amazonaws.com"
+                        def dockerComposeCmd = "bash ./dockerCommand.sh ${IMAGE_NAME}"
                         sh "scp -o StrictHostKeyChecking=no dockerCommand.sh ${ec2Host}:/home/ubuntu/"
                         sh "scp -o StrictHostKeyChecking=no docker-compose.yaml ${ec2Host}:/home/ubuntu/"
                          sh "ssh -o StrictHostKeyChecking=no ${ec2Host} ${dockerComposeCmd}"
