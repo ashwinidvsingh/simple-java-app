@@ -56,7 +56,6 @@ pipeline {
         stage('Build with Maven') {
             steps {
                 echo 'Building the project with Maven...'
-                // -B = batch mode (cleaner logs for Jenkins)
                 // clean package = clean previous builds and package the new .jar
                 sh 'mvn clean package'
             }
