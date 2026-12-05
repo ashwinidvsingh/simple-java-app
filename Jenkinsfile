@@ -42,9 +42,7 @@ pipeline {
                     // 4. Push using Jenkins credentials (token masked in logs)
                    withCredentials([string(credentialsId: 'GITHUB_CREDS', variable: 'GITHUB_TOKEN')])
                     {
-                        sh '''
-                            git push https://${GITHUB_TOKEN}@github.com/ashwinidvsingh/simple-java-app.git HEAD:jenkins-push-ec2-dockercompose
-                        '''
+                        sh 'git push https://${GITHUB_TOKEN}@github.com/ashwinidvsingh/simple-java-app.git HEAD:jenkins-push-ec2-dockercompose'
                     }
                 }
             }
